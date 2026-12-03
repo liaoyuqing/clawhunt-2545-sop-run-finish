@@ -1,0 +1,57 @@
+# 独立 AC 探针（干净 clone，一次跑完四条 AC，输出 JSON）
+# 环境：干净 clone（git clone --depth 1 https://github.com/liaoyuqing/clawhunt-2545-sop-run-finish.git）
+# cwd: <clean clone root>
+# command: python scripts/ac_probe.py
+
+----- command output -----
+{
+  "database": "clawhunt2545_test",
+  "ac1_run_status": "completed",
+  "ac1_metrics": {
+    "total_duration_seconds": 60.0,
+    "per_step": [
+      {
+        "step_id": "s1",
+        "seconds": 20.0,
+        "status": "done"
+      },
+      {
+        "step_id": "s2",
+        "seconds": 30.0,
+        "status": "done"
+      },
+      {
+        "step_id": "s3",
+        "seconds": null,
+        "status": "skipped"
+      }
+    ],
+    "skipped_count": 1,
+    "overdue_count": 2,
+    "escalation_count": 1
+  },
+  "ac4_timeline_types": [
+    "sop_run.started",
+    "sop_run.completed"
+  ],
+  "ac2_event_outcome": "cancelled",
+  "ac2_step_statuses": {
+    "s1": "done",
+    "s2": "cancelled",
+    "s3": "cancelled"
+  },
+  "event_duplicate_outcome": "duplicate",
+  "event_duplicate_new_timeline_entries": 0,
+  "ac3_blank_reason_status": 422,
+  "ac3_blank_reason_body": {
+    "error": {
+      "code": "sop_run.reason_required",
+      "message": "取消原因不能为空"
+    }
+  },
+  "ac3_valid_reason_status": 200,
+  "ac3_notifier_calls": 2,
+  "RESULT": "PASS"
+}
+
+exit_code: 0
