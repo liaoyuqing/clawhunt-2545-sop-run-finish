@@ -1,0 +1,21 @@
+# alembic 迁移：回滚到 base -> 升级到 head -> current（真实 PostgreSQL 16）
+# cwd: <repo root>
+# commands: alembic downgrade base / alembic upgrade head / alembic current
+
+----- command output -----
+### alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_sop_run_finish_baseline -> , SOP 实例完成、取消与时间线回写基线迁移
+
+### alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_sop_run_finish_baseline, SOP 实例完成、取消与时间线回写基线迁移
+
+### alembic current
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+0001_sop_run_finish_baseline (head)
+
+exit_code: 0

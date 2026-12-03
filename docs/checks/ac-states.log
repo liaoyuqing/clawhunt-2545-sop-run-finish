@@ -1,0 +1,28 @@
+# 机器可读的 AC 状态对照表（平台只读正文，不读图片时用本文件）
+# 每行固定字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+
+AC1 | 实例收尾状态 | completed | completed | docs/checks/pytest-full.log, docs/checks/ac-probe.log
+AC1 | metrics.total_duration_seconds | 60.0（completed_at - started_at） | 60 | docs/checks/ac-probe.log
+AC1 | metrics.per_step[].seconds | [20.0, 30.0, null] | [20,30,null] | docs/checks/ac-probe.log
+AC1 | metrics.skipped_count | 1 | 1 | docs/checks/ac-probe.log
+AC1 | metrics.overdue_count | 2 | 2 | docs/checks/ac-probe.log
+AC1 | metrics.escalation_count | 1 | 1 | docs/checks/ac-probe.log
+
+AC2 | 事件取消结果 | cancelled | cancelled | docs/checks/ac-probe.log
+AC2 | 未完成待办状态 | s2=cancelled, s3=cancelled（s1 保持 done） | {"s1":"done","s2":"cancelled","s3":"cancelled"} | docs/checks/ac-probe.log
+AC2 | 同一事件重复投递 | duplicate（不新增时间线） | duplicate（新增时间线条数 0） | docs/checks/ac-probe.log, docs/checks/reverse-control.log
+
+AC3 | 空白 reason 的 HTTP 状态码 | 422 | 422 | docs/checks/ac-probe.log
+AC3 | 空白 reason 的错误码 | sop_run.reason_required | sop_run.reason_required | docs/checks/ac-probe.log
+AC3 | 合法 reason 的 HTTP 状态码 | 200 | 200 | docs/checks/ac-probe.log
+
+AC4 | 启动时点时间线 | sop_run.started（1 条） | ["sop_run.started","sop_run.completed"] | docs/checks/ac-probe.log
+AC4 | 完成时点时间线 | sop_run.completed（1 条） | 见上 | docs/checks/ac-probe.log
+AC4 | 取消时点时间线 | sop_run.cancelled（1 条） | 见 tests/test_ac4_timeline_db.py 断言 | docs/checks/pytest-full.log
+
+# 补充：迁移与配置
+MIGRATION | alembic check | No new upgrade operations detected. | 见 docs/checks/alembic-check.log | docs/checks/alembic-check.log
+MIGRATION | upgrade head | 0001_sop_run_finish_baseline (head) | 见 docs/checks/alembic-upgrade.log | docs/checks/alembic-upgrade.log
+REGRESSION | 全量用例 | 53 passed | 见 docs/checks/pytest-full.log | docs/checks/pytest-full.log
+REGRESSION | 不连库子集 | 17 passed, 36 deselected | 见 docs/checks/pytest-nodb.log | docs/checks/pytest-nodb.log
+REGRESSION | 反向对照 | RESULT: PASS | 见 docs/checks/reverse-control.log | docs/checks/reverse-control.log

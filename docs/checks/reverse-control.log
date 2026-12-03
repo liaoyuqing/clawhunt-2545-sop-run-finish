@@ -1,0 +1,46 @@
+# 反向对照：故意改坏实现 -> 用例必须变红 -> 还原 -> 必须全绿（真实 PostgreSQL 16）
+# cwd: <repo root>
+# command: python scripts/reverse_control.py
+
+----- command output -----
+反向对照：每一步故意改坏 -> 用例必须变红 -> 还原 -> 必须全绿
+
+[MUTATED] AC1 收尾判定：所有待办都算完成（收尾被提前触发）
+  目标用例: test_run_not_completed_while_steps_pending
+  改坏后 pytest exit_code=1 -> 变红（符合预期）
+  末行: 1 failed, 52 deselected in 6.06s
+[RESTORED] AC1 收尾判定：所有待办都算完成（收尾被提前触发）
+  还原后 pytest exit_code=0 -> 全绿（符合预期）
+  末行: 1 passed, 52 deselected in 4.89s
+
+[MUTATED] AC2 事件取消：未完成待办不再被置为 cancelled
+  目标用例: test_event_cancel_marks_all_open_steps_cancelled
+  改坏后 pytest exit_code=1 -> 变红（符合预期）
+  末行: 1 failed, 52 deselected in 6.14s
+[RESTORED] AC2 事件取消：未完成待办不再被置为 cancelled
+  还原后 pytest exit_code=0 -> 全绿（符合预期）
+  末行: 1 passed, 52 deselected in 4.13s
+
+[MUTATED] AC3 取消原因：空白原因不再报错
+  目标用例: test_blank_reason_raises_reason_required
+  改坏后 pytest exit_code=1 -> 变红（符合预期）
+  末行: 3 failed, 1 passed, 49 deselected in 10.27s
+[RESTORED] AC3 取消原因：空白原因不再报错
+  还原后 pytest exit_code=0 -> 全绿（符合预期）
+  末行: 4 passed, 49 deselected in 6.24s
+
+[MUTATED] AC4 时间线：完成时点不再写互动记录
+  目标用例: test_start_complete_write_one_timeline_each
+  改坏后 pytest exit_code=1 -> 变红（符合预期）
+  末行: 1 failed, 52 deselected in 5.20s
+[RESTORED] AC4 时间线：完成时点不再写互动记录
+  还原后 pytest exit_code=0 -> 全绿（符合预期）
+  末行: 1 passed, 52 deselected in 4.08s
+
+[FULL] 还原后全量用例
+  exit_code=0
+  末行: 53 passed in 47.33s
+
+RESULT: PASS
+
+exit_code: 0
